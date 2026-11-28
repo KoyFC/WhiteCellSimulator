@@ -4,7 +4,7 @@ import fried.scene.Component;
 import fried.scene.SpriteRenderer;
 import game.GameState;
 
-// Blinks the SpriteRenderer above it while the Health below that object is invincible.
+// Blinks the SpriteRenderer above it, which a scene with a 3D camera keeps hidden, while the Health below that object is invincible.
 @:serializable
 class InvincibilityBlink extends Component {
 	static inline var BLINKS_PER_SECOND = 10;
@@ -21,6 +21,9 @@ class InvincibilityBlink extends Component {
 		health = sprite == null ? null : sprite.gameObject.getComponentInChildren(Health);
 		if (sprite == null || health == null) {
 			throw 'An InvincibilityBlink needs a SpriteRenderer above it and a Health below that object on ${gameObject.name}.';
+		}
+		if (gameObject.scene.camera3D != null) {
+			enabled = false;
 		}
 	}
 
