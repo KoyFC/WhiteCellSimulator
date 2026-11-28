@@ -1,84 +1,87 @@
-version: 2
+version: 3
 name: Game 3D
 camera: camera3d
-nodes:
-  - type: Node
-    id: game-3d-root
+objects:
+  - id: game-3d-root
     name: Game 3D
     children:
-      - type: Backdrop
-        id: backdrop
+      - id: backdrop
         name: Backdrop
-      - type: CheckerFloor3D
-        id: floor
+        components:
+          - {type: Backdrop}
+      - id: floor
         name: Floor
-        colorA: {r: 110, g: 50, b: 50, a: 255}
-        colorB: {r: 135, g: 70, b: 70, a: 255}
-        height: 1080
-        tileSize: 64
-        width: 1920
-      - type: DirectionalLight
-        id: light
+        transform: {type: Transform3D}
+        components:
+          - type: CheckerFloor3D
+            colorA: {r: 110, g: 50, b: 50, a: 255}
+            colorB: {r: 135, g: 70, b: 70, a: 255}
+            height: 1080
+            tileSize: 64
+            width: 1920
+      - id: light
         name: Light
-        ambient: 0.0
-        rotationX: 50
-        rotationY: -30
-      - type: Scenery3D
-        id: scenery
+        transform: {type: Transform3D, rotationX: 50, rotationY: -30}
+        components:
+          - {type: Light, ambient: 0}
+      - id: scenery
         name: Scenery
-      - type: Camera3D
-        id: camera3d
+        transform: {type: Transform3D}
+        components:
+          - {type: Scenery3D}
+      - id: camera3d
         name: Camera3D
-        far: 80
-        fieldOfView: 55
-        near: 10
+        transform: {type: Transform3D}
+        components:
+          - {type: Camera3D, far: 80, fieldOfView: 55, near: 10}
         children:
-          - type: CameraFollow3D
-            id: camera-follow
-            distance: 5
-            height: 15
-            target: player-hitbox
-      - type: ProjectilePool
-        id: projectiles
+          - id: camera-follow
+            components:
+              - type: CameraFollow3D
+                distance: 5
+                height: 15
+                target: player-hitbox
+      - id: projectiles
         name: Projectiles
-        initialSize: 20
-        texture: {root: game, path: anticuerpo.png}
-      - type: Player
-        id: player
+        components:
+          - type: ProjectilePool
+            initialSize: 20
+            texture: {root: game, path: anticuerpo.png}
+      - id: player
         name: Player
-        priority: 10
-        projectilePool: projectiles
-        scaleX: 4
-        scaleY: 4
-        speed: 300
-        texture: {root: game, path: white.png}
-        useDigitKeys: false
-        x: 920
-        y: 500
+        transform: {type: Transform2D, scaleX: 4, scaleY: 4, x: 920, y: 500}
+        components:
+          - type: SpriteRenderer
+            priority: 10
+            texture: {root: game, path: white.png}
+          - type: Player
+            projectilePool: projectiles
+            speed: 300
+            useDigitKeys: false
         children:
-          - type: Collider
-            id: player-hitbox
+          - id: player-hitbox
             name: Hitbox
-            height: 20
-            width: 20
-          - type: Health
-            id: player-health
+            transform: {type: Transform2D}
+            components:
+              - {type: Collider, height: 20, width: 20}
+          - id: player-health
             name: Health
-            invincibilityTime: 1.0
-            maxHealth: 3
-          - type: InvincibilityBlink
-            id: player-blink
+            components:
+              - {type: Health, invincibilityTime: 1, maxHealth: 3}
+          - id: player-blink
             name: Blink
-      - type: EnemySpawner
-        id: spawner
+            components:
+              - {type: InvincibilityBlink}
+      - id: spawner
         name: EnemySpawner
-        target: player
-        texture: {root: game, path: virus.png}
-      - type: GameController
-        id: controller
+        components:
+          - type: EnemySpawner
+            target: player
+            texture: {root: game, path: virus.png}
+      - id: controller
         name: Controller
-        gameOverScene: gameover
-        player: player
+        components:
+          - {type: GameController, gameOverScene: gameover, player: player}
       - id: hud
         name: HUD
         instance: hud

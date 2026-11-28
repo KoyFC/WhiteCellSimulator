@@ -1,113 +1,131 @@
-version: 2
+version: 3
 name: Start
-nodes:
-  - type: Node
-    id: start-root
+objects:
+  - id: start-root
     name: Start
     children:
-      - type: Checkerboard
-        id: background
+      - id: background
         name: Background
-        colorA: {r: 110, g: 50, b: 50, a: 255}
-        colorB: {r: 135, g: 70, b: 70, a: 255}
-        height: 4096
-        priority: -100
-        tileSize: 64
-        width: 4096
-        x: 0
-        y: 0
-      - type: HudLabel
-        id: title
+        transform: {type: Transform2D, x: 0, y: 0}
+        components:
+          - type: Checkerboard
+            colorA: {r: 110, g: 50, b: 50, a: 255}
+            colorB: {r: 135, g: 70, b: 70, a: 255}
+            height: 4096
+            priority: -100
+            tileSize: 64
+            width: 4096
+      - id: title
         name: Title
-        anchorMaxX: 0.0
-        anchorMaxY: 0.0
-        anchorMinX: 0.0
-        anchorMinY: 0.0
-        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-        color: {r: 255, g: 255, b: 255, a: 255}
-        font: {root: game, path: UiFont.ttf, size: 64, minScreenSize: 14}
-        maxViewFraction: 0.0
-        offsetX: 0
-        offsetY: -80.0
-        paddingX: 20
-        paddingY: 10
-        pivotX: 0.0
-        pivotY: 0.0
-        text: Blood Borne Defense
-      - type: HudLabel
-        id: hiscore
+        transform:
+          type: RectTransform
+          anchorMaxX: 0
+          anchorMaxY: 0
+          anchorMinX: 0
+          anchorMinY: 0
+          offsetX: 0
+          offsetY: -80.0
+          pivotX: 0
+          pivotY: 0
+        components:
+          - type: Label
+            color: {r: 255, g: 255, b: 255, a: 255}
+            font: {root: game, path: UiFont.ttf, size: 64, minScreenSize: 14}
+            text: Blood Borne Defense
+          - type: HudLabel
+            backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+            maxViewFraction: 0
+            paddingX: 20
+            paddingY: 10
+      - id: hiscore
         name: Hi-Score
-        anchorMaxX: 0.0
-        anchorMaxY: 0.0
-        anchorMinX: 0.0
-        anchorMinY: 0.0
-        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-        color: {r: 255, g: 255, b: 0, a: 255}
-        font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
-        maxViewFraction: 0.0
-        offsetX: 0
-        offsetY: -12.0
-        paddingX: 20
-        paddingY: 10
-        pivotX: 0.0
-        pivotY: 0.0
-        text: "Hi-Score: 0"
+        transform:
+          type: RectTransform
+          anchorMaxX: 0
+          anchorMaxY: 0
+          anchorMinX: 0
+          anchorMinY: 0
+          offsetX: 0
+          offsetY: -12
+          pivotX: 0
+          pivotY: 0
+        components:
+          - type: Label
+            color: {r: 255, g: 255, b: 0, a: 255}
+            font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
+            text: "Hi-Score: 0"
+          - type: HudLabel
+            backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+            maxViewFraction: 0
+            paddingX: 20
+            paddingY: 10
         children:
-          - type: TextBinding
-            id: hiscore-binding
-            format: "Hi-Score: {value}"
-            source: highScore
-      - type: HudLabel
-        id: mode
+          - id: hiscore-binding
+            components:
+              - type: TextBinding
+                format: "Hi-Score: {value}"
+                source: highScore
+      - id: mode
         name: Mode
-        anchorMaxX: 0.0
-        anchorMaxY: 0.0
-        anchorMinX: 0.0
-        anchorMinY: 0.0
-        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-        color: {r: 255, g: 255, b: 255, a: 255}
-        font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
-        maxViewFraction: 0.0
-        offsetX: 0
-        offsetY: 56.0
-        paddingX: 20
-        paddingY: 10
-        pivotX: 0.0
-        pivotY: 0.0
-        text: < 2D >
+        transform:
+          type: RectTransform
+          anchorMaxX: 0
+          anchorMaxY: 0
+          anchorMinX: 0
+          anchorMinY: 0
+          offsetX: 0
+          offsetY: 56
+          pivotX: 0
+          pivotY: 0
+        components:
+          - type: Label
+            color: {r: 255, g: 255, b: 255, a: 255}
+            font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
+            text: < 2D >
+          - type: HudLabel
+            backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+            maxViewFraction: 0
+            paddingX: 20
+            paddingY: 10
         children:
-          - type: TextBinding
-            id: mode-binding
-            format: < {value} >
-            source: mode
-          - type: ModeSelector
-            id: mode-selector
-      - type: HudLabel
-        id: prompt
+          - id: mode-binding
+            components:
+              - {type: TextBinding, format: "< {value} >", source: mode}
+          - id: mode-selector
+            components:
+              - {type: ModeSelector}
+      - id: prompt
         name: Prompt
-        anchorMaxX: 0.0
-        anchorMaxY: 0.0
-        anchorMinX: 0.0
-        anchorMinY: 0.0
-        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-        color: {r: 255, g: 255, b: 0, a: 255}
-        font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
-        maxViewFraction: 0.0
-        offsetX: 0
-        offsetY: 124.0
-        paddingX: 20
-        paddingY: 10
-        pivotX: 0.0
-        pivotY: 0.0
-        text: Press Space to Play
+        transform:
+          type: RectTransform
+          anchorMaxX: 0
+          anchorMaxY: 0
+          anchorMinX: 0
+          anchorMinY: 0
+          offsetX: 0
+          offsetY: 124
+          pivotX: 0
+          pivotY: 0
+        components:
+          - type: Label
+            color: {r: 255, g: 255, b: 0, a: 255}
+            font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
+            text: Press Space to Play
+          - type: HudLabel
+            backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+            maxViewFraction: 0
+            paddingX: 20
+            paddingY: 10
         children:
-          - type: TextBinding
-            id: prompt-binding
-            format: Press {value} to Play
-            source: confirmKey
-      - type: MenuController
-        id: controller
+          - id: prompt-binding
+            components:
+              - type: TextBinding
+                format: Press {value} to Play
+                source: confirmKey
+      - id: controller
         name: Controller
-        inputDelay: 0
-        nextScene: game
-        nextScene3D: game3d
+        components:
+          - type: MenuController
+            inputDelay: 0
+            nextScene: game
+            nextScene3D: game3d
