@@ -3,7 +3,7 @@ package components;
 import fried.graphics.Texture;
 import game.GameState;
 import game.World;
-import fried.physics.Collider;
+import fried.physics2d.Collider2D;
 import fried.scene.Component;
 import fried.scene.GameObject;
 import fried.scene.SpriteRenderer;
@@ -25,7 +25,7 @@ class EnemySpawner extends Component {
 	// The Player that enemies come for.
 	public var target:Player;
 
-	var targetCollider:Collider;
+	var targetCollider:Collider2D;
 	var enemies:Array<Enemy> = [];
 	var spawnTimer:Float = BASE_INTERVAL;
 
@@ -36,9 +36,9 @@ class EnemySpawner extends Component {
 	}
 
 	override function start():Void {
-		targetCollider = target == null ? null : target.gameObject.getComponentInChildren(Collider);
+		targetCollider = target == null ? null : target.gameObject.getComponentInChildren(Collider2D);
 		if (targetCollider == null) {
-			throw 'An EnemySpawner needs a target Player with a Collider child.';
+			throw 'An EnemySpawner needs a target Player with a Collider2D child.';
 		}
 		for (i in 0...INITIAL_ENEMIES) {
 			spawn();

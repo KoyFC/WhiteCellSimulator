@@ -1,19 +1,19 @@
 package components;
 
-import fried.physics.Collider;
+import fried.physics2d.Collider2D;
 import fried.scene.Camera;
 import fried.scene.Component;
 import game.GameState;
 import game.World;
 
-// Keeps the Collider it follows in view, inside the world. On the Camera it moves, or below it.
+// Keeps the Collider2D it follows in view, inside the world. On the Camera it moves, or below it.
 @:serializable
 class CameraFollow extends Component {
-	public var target:Collider;
+	public var target:Collider2D;
 
 	var camera:Camera;
 
-	public function new(target:Collider = null) {
+	public function new(target:Collider2D = null) {
 		super();
 		this.target = target;
 	}
@@ -21,7 +21,7 @@ class CameraFollow extends Component {
 	override function start():Void {
 		camera = gameObject.getComponentInParent(Camera);
 		if (camera == null || target == null) {
-			throw 'A CameraFollow needs a Camera on its object or above it and a target Collider on ${gameObject.name}.';
+			throw 'A CameraFollow needs a Camera on its object or above it and a target Collider2D on ${gameObject.name}.';
 		}
 	}
 

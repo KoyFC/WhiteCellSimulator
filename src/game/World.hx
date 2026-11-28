@@ -1,6 +1,6 @@
 package game;
 
-import fried.physics.Collider;
+import fried.physics2d.Collider2D;
 import fried.scene.Transform2D;
 
 class World {
@@ -11,7 +11,7 @@ class World {
 		return value < min ? min : (value > max ? max : value);
 	}
 
-	public static function keepInside(collider:Collider):Void {
+	public static function keepInside(collider:Collider2D):Void {
 		var owner = Std.downcast(collider.transform.parent, Transform2D);
 		if (owner == null) {
 			return;

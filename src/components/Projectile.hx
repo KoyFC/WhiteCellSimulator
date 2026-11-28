@@ -3,8 +3,8 @@ package components;
 import game.World;
 import game.GameMode;
 import game.VoxelModels;
-import fried.physics.Collider;
-import fried.physics.Physics;
+import fried.physics2d.Collider2D;
+import fried.physics2d.Physics2D;
 import fried.graphics.Texture;
 import fried.scene.Component;
 import fried.scene.GameObject;
@@ -16,12 +16,12 @@ import game.GameState;
 class Projectile extends Component {
 	static inline var DAMAGE = 1;
 
-	static var overlapping:Array<Collider> = [];
+	static var overlapping:Array<Collider2D> = [];
 
 	var velocityX:Float = 0;
 	var velocityY:Float = 0;
 
-	public var collider(default, null):Collider;
+	public var collider(default, null):Collider2D;
 
 	var place:Transform2D;
 
@@ -30,7 +30,7 @@ class Projectile extends Component {
 		object.addComponent(new SpriteRenderer(texture)).priority = priority;
 		var projectile = object.addComponent(new Projectile());
 		var hitbox = new GameObject("Hitbox", new Transform2D());
-		hitbox.addComponent(new Collider(texture.width, texture.height));
+		hitbox.addComponent(new Collider2D(texture.width, texture.height));
 		hitbox.transform.setParent(object.transform);
 		scene.add(object);
 		return projectile;
@@ -41,7 +41,7 @@ class Projectile extends Component {
 	}
 
 	override function start():Void {
-		collider = gameObject.getComponentInChildren(Collider);
+		collider = gameObject.getComponentInChildren(Collider2D);
 		if (gameObject.scene.camera3D != null) {
 			gameObject.getComponent(SpriteRenderer).enabled = false;
 		}
@@ -75,7 +75,7 @@ class Projectile extends Component {
 			return;
 		}
 
-		Physics.overlapBoxAll(gameObject.scene, collider.left, collider.top, collider.right - collider.left, collider.bottom - collider.top,
+		Physics2D.overlapBoxAll(gameObject.scene, collider.left, collider.top, collider.right - collider.left, collider.bottom - collider.top,
 			overlapping, collider);
 		for (other in overlapping) {
 			var enemy = other.gameObject.getComponentInParent(Enemy);

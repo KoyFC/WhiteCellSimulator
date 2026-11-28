@@ -6,8 +6,8 @@ import game.GameMode;
 import game.VoxelModels;
 import fried.audio.Sound;
 import fried.io.Assets;
-import fried.physics.Collider;
-import fried.physics.Physics;
+import fried.physics2d.Collider2D;
+import fried.physics2d.Physics2D;
 import fried.graphics.Texture;
 import fried.scene.Component;
 import fried.scene.GameObject;
@@ -25,11 +25,11 @@ class Enemy extends Component {
 	static inline var BASE_POINTS = 10;
 	static inline var POINTS_PER_STEP = 5;
 
-	static var overlapping:Array<Collider> = [];
+	static var overlapping:Array<Collider2D> = [];
 
 	var target:Player;
 
-	public var collider(default, null):Collider;
+	public var collider(default, null):Collider2D;
 	public var health(default, null):Health;
 
 	var place:Transform2D;
@@ -44,7 +44,7 @@ class Enemy extends Component {
 		var sprite = object.addComponent(new SpriteRenderer(texture));
 		sprite.priority = priority;
 		var enemy = object.addComponent(new Enemy(target));
-		child(object, "Hitbox", new Transform2D()).addComponent(new Collider(texture.width, texture.height));
+		child(object, "Hitbox", new Transform2D()).addComponent(new Collider2D(texture.width, texture.height));
 		child(object, "Health", null).addComponent(new Health(MAX_HEALTH, INVINCIBILITY_TIME));
 		child(object, "Blink", null).addComponent(new InvincibilityBlink());
 		scene.add(object);
@@ -62,7 +62,7 @@ class Enemy extends Component {
 	}
 
 	override function start():Void {
-		collider = gameObject.getComponentInChildren(Collider);
+		collider = gameObject.getComponentInChildren(Collider2D);
 		health = gameObject.getComponentInChildren(Health);
 		if (gameObject.scene.camera3D != null) {
 			gameObject.getComponent(SpriteRenderer).enabled = false;
@@ -107,7 +107,7 @@ class Enemy extends Component {
 	}
 
 	function separateFromOtherEnemies():Void {
-		Physics.overlapBoxAll(gameObject.scene, collider.left, collider.top, collider.right - collider.left, collider.bottom - collider.top,
+		Physics2D.overlapBoxAll(gameObject.scene, collider.left, collider.top, collider.right - collider.left, collider.bottom - collider.top,
 			overlapping, collider);
 		for (other in overlapping) {
 			if (other.gameObject.getComponentInParent(Enemy) == null) {

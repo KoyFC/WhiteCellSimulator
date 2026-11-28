@@ -8,7 +8,7 @@ import fried.input.Input;
 import fried.input.Key;
 import fried.input.MouseButton;
 import fried.io.Assets;
-import fried.physics.Collider;
+import fried.physics2d.Collider2D;
 import fried.scene.Camera;
 import fried.scene.Component;
 import fried.scene.SpriteRenderer;
@@ -47,7 +47,7 @@ class Player extends Component {
 
 	var shootSound:Sound;
 
-	public var collider(default, null):Collider;
+	public var collider(default, null):Collider2D;
 	public var health(default, null):Health;
 
 	var shootCooldown:Float = 0;
@@ -72,10 +72,10 @@ class Player extends Component {
 	override function start():Void {
 		var scene = gameObject.scene;
 		camera = scene.camera;
-		collider = gameObject.getComponentInChildren(Collider);
+		collider = gameObject.getComponentInChildren(Collider2D);
 		health = gameObject.getComponentInChildren(Health);
 		if ((camera == null && scene.camera3D == null) || projectilePool == null || collider == null || health == null) {
-			throw 'A Player needs a scene camera, a projectile pool, and a Collider and a Health child on ${gameObject.name}.';
+			throw 'A Player needs a scene camera, a projectile pool, and a Collider2D and a Health child on ${gameObject.name}.';
 		}
 		if (camera == null) {
 			gameObject.getComponent(SpriteRenderer).enabled = false;
