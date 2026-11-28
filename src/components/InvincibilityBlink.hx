@@ -4,7 +4,7 @@ import fried.scene.Component;
 import fried.scene.SpriteRenderer;
 import game.GameState;
 
-// Blinks the SpriteRenderer above it while the Health beside it is invincible.
+// Blinks the SpriteRenderer above it while the Health below that object is invincible.
 @:serializable
 class InvincibilityBlink extends Component {
 	static inline var BLINKS_PER_SECOND = 10;
@@ -18,9 +18,9 @@ class InvincibilityBlink extends Component {
 
 	override function start():Void {
 		sprite = gameObject.getComponentInParent(SpriteRenderer);
-		health = gameObject.getComponent(Health);
+		health = sprite == null ? null : sprite.gameObject.getComponentInChildren(Health);
 		if (sprite == null || health == null) {
-			throw 'An InvincibilityBlink needs a SpriteRenderer above it and a Health beside it on ${gameObject.name}.';
+			throw 'An InvincibilityBlink needs a SpriteRenderer above it and a Health below that object on ${gameObject.name}.';
 		}
 	}
 

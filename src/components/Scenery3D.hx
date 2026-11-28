@@ -24,9 +24,6 @@ class Scenery3D extends Component {
 
 	override function awake():Void {
 		place = need(Transform3D);
-	}
-
-	override function start():Void {
 		var width = World.WIDTH / World3D.UNIT;
 		var depth = World.HEIGHT / World3D.UNIT;
 		addBox(width / 2, -SINK - 0.05, depth / 2, 140, 0.1, 120, Color.rgb(70, 14, 26));

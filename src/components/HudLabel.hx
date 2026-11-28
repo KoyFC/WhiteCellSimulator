@@ -31,18 +31,21 @@ class HudLabel extends Renderer2D {
 		place = need(RectTransform);
 	}
 
-	override function start():Void {
-		label = gameObject.getComponent(Label);
-		if (label == null) {
-			throw 'A HudLabel needs a Label beside it on ${gameObject.name}.';
-		}
-	}
-
 	override function update(delta:Float):Void {
 		fit();
 	}
 
+	function findLabel():Bool {
+		if (label == null) {
+			label = gameObject.getComponent(Label);
+		}
+		return label != null;
+	}
+
 	function fit():Void {
+		if (!findLabel()) {
+			return;
+		}
 		var scene = gameObject.scene;
 		if (maxViewFraction > 0 && scene != null) {
 			var width = label.textWidth + paddingX * 2;
@@ -55,6 +58,9 @@ class HudLabel extends Renderer2D {
 	}
 
 	override function draw():Void {
+		if (!findLabel()) {
+			return;
+		}
 		fit();
 		rect.x = Std.int(place.worldX) - paddingX;
 		rect.y = Std.int(place.worldY) - paddingY;

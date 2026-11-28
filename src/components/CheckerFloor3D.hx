@@ -33,9 +33,6 @@ class CheckerFloor3D extends Component {
 
 	override function awake():Void {
 		place = need(Transform3D);
-	}
-
-	override function start():Void {
 		if (GameMode.isLite) {
 			tileSize *= 2;
 		}
