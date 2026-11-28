@@ -1,4 +1,4 @@
-package nodes;
+package components;
 
 import fried.Application;
 import fried.Bootstrap;
@@ -11,9 +11,10 @@ import fried.input.Input;
 import fried.input.Key;
 import fried.io.Assets;
 import fried.scene.Button;
-import fried.scene.Control;
+import fried.scene.Component;
+import fried.scene.GameObject;
 import fried.scene.Label;
-import fried.scene.Node;
+import fried.scene.RectTransform;
 import fried.scene.Scene;
 import fried.scene.SceneManager;
 import game.GameAudio;
@@ -23,7 +24,7 @@ import game.TouchPad;
 
 // The menu that stops a game in progress: it opens on Escape, P or Start and offers to resume, go back to the main menu or quit. It is kept as an autoload, so it is there for every game, and the nodes of the game stop on GameState.isPaused. Its buttons are on the touch screen where there is one, and answer to the pointer as well as to the keys and the pad.
 @:serializable
-class PauseMenu extends Node {
+class PauseMenu extends Component {
 	static inline var RESUME = 0;
 	static inline var MAIN_MENU = 1;
 	static inline var QUIT = 2;
@@ -38,11 +39,7 @@ class PauseMenu extends Node {
 	var normalColor:Color = Color.rgb(60, 60, 80);
 	var selectedColor:Color = Color.rgb(140, 120, 30);
 
-	public function new() {
-		super("PauseMenu");
-	}
-
-	override function ready():Void {
+	override function start():Void {
 		var renderer = TouchPad.isAvailable ? TouchPad.renderer : Bootstrap.renderer;
 		var large = renderer.height >= 400;
 		titleFont = Font.from(Assets.game("UiFont.ttf"), renderer.legibleSize(large ? 64 : 32, 12));
@@ -55,15 +52,22 @@ class PauseMenu extends Node {
 		var top = -(titleFont.lineHeight + gap + OPTIONS * buttonHeight + (OPTIONS - 1) * spacing) / 2;
 
 		menuScene = new Scene("Pause");
-		var title = menuScene.add(new Label(titleFont, "Paused", Color.rgb(255, 255, 255)));
-		center(title, top);
+		var titlePlace = new RectTransform();
+		var title = new GameObject("Title", titlePlace);
+		title.addComponent(new Label(titleFont, "Paused", Color.rgb(255, 255, 255)));
+		menuScene.add(title);
+		center(titlePlace, top);
 
 		var labels = ["Resume", "Main Menu", "Quit"];
 		var actions = [close, goToMainMenu, Application.quit];
 		for (index in 0...OPTIONS) {
-			var button = menuScene.add(new Button(buttonWidth, buttonHeight, buttonFont, labels[index], actions[index]));
-			button.name = labels[index];
-			center(button, top + titleFont.lineHeight + gap + index * (buttonHeight + spacing));
+			var buttonPlace = new RectTransform();
+			buttonPlace.width = buttonWidth;
+			buttonPlace.height = buttonHeight;
+			var object = new GameObject(labels[index], buttonPlace);
+			var button = object.addComponent(new Button(buttonFont, labels[index], actions[index]));
+			menuScene.add(object);
+			center(buttonPlace, top + titleFont.lineHeight + gap + index * (buttonHeight + spacing));
 			buttons.push(button);
 		}
 
@@ -99,13 +103,13 @@ class PauseMenu extends Node {
 		}
 	}
 
-	override function destroyed():Void {
+	override function onDestroy():Void {
 		menuScene.destroy();
 		titleFont.destroy();
 		buttonFont.destroy();
 	}
 
-	function center(control:Control, offsetY:Float):Void {
+	function center(control:RectTransform, offsetY:Float):Void {
 		control.anchorMinX = 0.5;
 		control.anchorMaxX = 0.5;
 		control.anchorMinY = 0.5;

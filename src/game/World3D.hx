@@ -2,6 +2,7 @@ package game;
 
 import fried.graphics3d.Rotation;
 import fried.scene.Camera3D;
+import fried.scene.Transform3D;
 
 class World3D {
 	public static inline var UNIT = 64.0;
@@ -20,7 +21,8 @@ class World3D {
 	}
 
 	public static function screenToWorld(camera:Camera3D, screenX:Float, screenY:Float, viewWidth:Float, viewHeight:Float):Bool {
-		Rotation.toMatrix(camera.worldRotationX, camera.worldRotationY, camera.worldRotationZ, turn);
+		var place:Transform3D = cast camera.transform;
+		Rotation.toMatrix(place.worldRotationX, place.worldRotationY, place.worldRotationZ, turn);
 		var focalLength = (viewHeight / 2.0) / Math.tan(camera.fieldOfView * Math.PI / 360.0);
 		var viewX = (screenX - viewWidth / 2.0) / focalLength;
 		var viewY = -(screenY - viewHeight / 2.0) / focalLength;
@@ -30,9 +32,9 @@ class World3D {
 		}
 		var directionX = turn[0] * viewX + turn[1] * viewY + turn[2];
 		var directionZ = turn[6] * viewX + turn[7] * viewY + turn[8];
-		var distance = -camera.worldY / directionY;
-		var hitX = camera.worldX + directionX * distance;
-		var hitZ = camera.worldZ + directionZ * distance;
+		var distance = -place.worldY / directionY;
+		var hitX = place.worldX + directionX * distance;
+		var hitZ = place.worldZ + directionZ * distance;
 		resultX = hitX * UNIT;
 		resultY = World.HEIGHT - hitZ * UNIT;
 		return true;

@@ -1,4 +1,4 @@
-package nodes;
+package components;
 
 import fried.Application;
 import fried.audio.Sound;
@@ -10,7 +10,9 @@ import fried.input.MouseButton;
 import fried.io.Assets;
 import fried.physics.Collider;
 import fried.scene.Camera;
-import fried.scene.Sprite;
+import fried.scene.Component;
+import fried.scene.SpriteRenderer;
+import fried.scene.Transform2D;
 import game.GameState;
 import game.TouchPad;
 import game.World;
@@ -28,7 +30,7 @@ import game.VoxelModels;
 // the point of the world it lands on, which is how the 3DS aims from its bottom
 // screen.
 @:serializable
-class Player extends Sprite {
+class Player extends Component {
 	static inline var SHOOT_COOLDOWN = 0.1;
 	static inline var SHOOTING_SPEED_FACTOR = 0.5;
 	static inline var PROJECTILE_SPEED = 500;
@@ -41,6 +43,7 @@ class Player extends Sprite {
 	public var useDigitKeys:Bool;
 
 	var camera:Camera;
+	var place:Transform2D;
 
 	var shootSound:Sound;
 
@@ -56,21 +59,28 @@ class Player extends Sprite {
 
 	public function new(speed:Float = 0.0, projectilePool:ProjectilePool = null, useDigitKeys:Bool = false) {
 		super();
-		name = "Player";
 		this.speed = speed;
 		this.projectilePool = projectilePool;
 		// The calculator has no WASD, so the platform decides this and not the scene.
 		this.useDigitKeys = useDigitKeys || Application.platformName == "cg50";
 	}
 
-	override function ready():Void {
+	override function awake():Void {
+		place = need(Transform2D);
+	}
+
+	override function start():Void {
+		var scene = gameObject.scene;
 		camera = scene.camera;
-		collider = findChild(Collider);
-		health = findChild(Health);
+		collider = gameObject.getComponentInChildren(Collider);
+		health = gameObject.getComponentInChildren(Health);
 		if ((camera == null && scene.camera3D == null) || projectilePool == null || collider == null || health == null) {
-			throw 'A Player needs a scene camera, a projectile pool, and a Collider and a Health child on $name.';
+			throw 'A Player needs a scene camera, a projectile pool, and a Collider and a Health child on ${gameObject.name}.';
 		}
-		MeshMirror.attach(this, VoxelModels.cell(GameMode.step(1, 3)));
+		if (camera == null) {
+			gameObject.getComponent(SpriteRenderer).enabled = false;
+		}
+		MeshMirror.attach(gameObject, VoxelModels.cell(GameMode.step(1, 3)));
 		GameState.lives = health.maxHealth;
 		shootSound = Sound.from(Assets.game("sounds/shoot.wav"));
 		var hurtSound = Sound.from(Assets.game("sounds/player_hurt.wav"));
@@ -127,7 +137,7 @@ class Player extends Sprite {
 			aimAtPoint(Input.mouseX, Input.mouseY);
 		}
 		if (aimX != 0 || aimY != 0) {
-			rotation = Math.atan2(aimY, aimX) * 180 / Math.PI + 90;
+			place.rotation = Math.atan2(aimY, aimX) * 180 / Math.PI + 90;
 		}
 
 		if (isShooting && shootCooldown <= 0 && (aimX != 0 || aimY != 0)) {
@@ -152,15 +162,9 @@ class Player extends Sprite {
 		if (camera != null) {
 			aimX = camera.screenToWorldX(screenX) - collider.centerX;
 			aimY = camera.screenToWorldY(screenY) - collider.centerY;
-		} else if (World3D.screenToWorld(scene.camera3D, screenX, screenY, scene.viewWidth, scene.viewHeight)) {
+		} else if (World3D.screenToWorld(gameObject.scene.camera3D, screenX, screenY, gameObject.scene.viewWidth, gameObject.scene.viewHeight)) {
 			aimX = World3D.resultX - collider.centerX;
 			aimY = World3D.resultY - collider.centerY;
-		}
-	}
-
-	override function draw():Void {
-		if (camera != null) {
-			super.draw();
 		}
 	}
 
@@ -194,7 +198,7 @@ class Player extends Sprite {
 			dy /= length;
 		}
 
-		translate(dx * currentSpeed * delta, dy * currentSpeed * delta);
+		place.translate(dx * currentSpeed * delta, dy * currentSpeed * delta);
 		World.keepInside(collider);
 	}
 

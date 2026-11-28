@@ -1,27 +1,32 @@
-package nodes;
+package components;
 
 import fried.graphics.Color;
-import fried.graphics3d.MeshShape;
-import fried.scene.MeshInstance;
-import fried.scene.Node3D;
+import fried.graphics3d.BoxMesh;
+import fried.graphics3d.StandardMaterial3D;
+import fried.scene.Component;
+import fried.scene.GameObject;
+import fried.scene.MeshRenderer;
+import fried.scene.Transform3D;
 import game.GameMode;
 import game.VoxelModels;
 import game.World;
 import game.World3D;
 
 @:serializable
-class Scenery3D extends Node3D {
+class Scenery3D extends Component {
 	static inline var WALL_HEIGHT = 0.6;
 	static inline var SINK = 0.5;
 	static inline var WALL_THICKNESS = 1.5;
 	static inline var SPACING = 7.0;
 
-	public function new() {
-		super();
-		name = "Scenery3D";
+	var place:Transform3D;
+	var boxMesh:BoxMesh = new BoxMesh();
+
+	override function awake():Void {
+		place = need(Transform3D);
 	}
 
-	override function ready():Void {
+	override function start():Void {
 		var width = World.WIDTH / World3D.UNIT;
 		var depth = World.HEIGHT / World3D.UNIT;
 		addBox(width / 2, -SINK - 0.05, depth / 2, 140, 0.1, 120, Color.rgb(70, 14, 26));
@@ -50,30 +55,35 @@ class Scenery3D extends Node3D {
 				if (x > -margin && x < width + margin && z > -margin && z < depth + margin) {
 					continue;
 				}
-				var cell = new MeshInstance();
-				cell.mesh = VoxelModels.bloodCell();
-				cell.x = x;
-				cell.y = -SINK;
-				cell.z = z;
-				cell.rotationY = random(index, 3) * 360;
-				cell.setScale(2.5 + random(index, 4) * 2.5);
-				addChild(cell);
+				var cell = new GameObject("Blood Cell", new Transform3D());
+				cell.addComponent(new MeshRenderer()).mesh = VoxelModels.bloodCell();
+				var cellPlace:Transform3D = cast cell.transform;
+				cellPlace.x = x;
+				cellPlace.y = -SINK;
+				cellPlace.z = z;
+				cellPlace.rotationY = random(index, 3) * 360;
+				cellPlace.setScale(2.5 + random(index, 4) * 2.5);
+				cell.transform.setParent(place);
 			}
 			gridZ += SPACING;
 		}
 	}
 
 	function addBox(x:Float, y:Float, z:Float, sizeX:Float, sizeY:Float, sizeZ:Float, color:Color):Void {
-		var box = new MeshInstance();
-		box.shape = MeshShape.Cube;
-		box.color = color;
-		box.x = x;
-		box.y = y;
-		box.z = z;
-		box.scaleX = sizeX;
-		box.scaleY = sizeY;
-		box.scaleZ = sizeZ;
-		addChild(box);
+		var box = new GameObject("Box", new Transform3D());
+		var renderer = box.addComponent(new MeshRenderer());
+		renderer.mesh = boxMesh;
+		var material = new StandardMaterial3D();
+		material.albedoColor = color;
+		renderer.materialOverride = material;
+		var boxPlace:Transform3D = cast box.transform;
+		boxPlace.x = x;
+		boxPlace.y = y;
+		boxPlace.z = z;
+		boxPlace.scaleX = sizeX;
+		boxPlace.scaleY = sizeY;
+		boxPlace.scaleZ = sizeZ;
+		box.transform.setParent(place);
 	}
 
 	static function random(index:Int, channel:Int):Float {

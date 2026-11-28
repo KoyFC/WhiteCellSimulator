@@ -1,12 +1,12 @@
-package nodes;
+package components;
 
 import fried.graphics.Color;
 import fried.graphics.DrawQueue;
 import fried.graphics.Rect;
-import fried.scene.CanvasItem;
+import fried.scene.Renderer2D;
 
 @:serializable
-class Backdrop extends CanvasItem {
+class Backdrop extends Renderer2D {
 	static inline var BANDS = 32;
 
 	public var topColor:Color;
@@ -15,13 +15,14 @@ class Backdrop extends CanvasItem {
 	var rect:Rect = new Rect(0, 0, 0, 0);
 
 	public function new(topColor:Color = null, bottomColor:Color = null) {
-		super("Backdrop");
+		super();
 		this.topColor = topColor != null ? topColor : Color.rgb(20, 4, 12);
 		this.bottomColor = bottomColor != null ? bottomColor : Color.rgb(150, 40, 50);
 		priority = -1000;
 	}
 
 	override function draw():Void {
+		var scene = gameObject.scene;
 		var width = scene.viewWidth;
 		var height = scene.viewHeight;
 		if (width <= 0) {

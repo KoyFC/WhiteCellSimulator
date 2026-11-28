@@ -1,27 +1,27 @@
-package nodes;
+package components;
 
 import fried.physics.Collider;
 import fried.scene.Camera;
-import fried.scene.Node;
+import fried.scene.Component;
 import game.GameState;
 import game.World;
 
-// Keeps the Collider it follows in view, inside the world. A child of the Camera it moves.
+// Keeps the Collider it follows in view, inside the world. On the Camera it moves, or below it.
 @:serializable
-class CameraFollow extends Node {
+class CameraFollow extends Component {
 	public var target:Collider;
 
 	var camera:Camera;
 
 	public function new(target:Collider = null) {
-		super("CameraFollow");
+		super();
 		this.target = target;
 	}
 
-	override function ready():Void {
-		camera = Std.downcast(parent, Camera);
+	override function start():Void {
+		camera = gameObject.getComponentInParent(Camera);
 		if (camera == null || target == null) {
-			throw 'A CameraFollow needs a Camera as its parent and a target Collider on $name.';
+			throw 'A CameraFollow needs a Camera on its object or above it and a target Collider on ${gameObject.name}.';
 		}
 	}
 
@@ -29,9 +29,10 @@ class CameraFollow extends Node {
 		if (GameState.isPaused) {
 			return;
 		}
-		if (target.isDestroyed) {
+		if (target.gameObject.isDestroyed) {
 			return;
 		}
+		var scene = gameObject.scene;
 		var halfViewWidth = scene.viewWidth / camera.zoom / 2;
 		var halfViewHeight = scene.viewHeight / camera.zoom / 2;
 		camera.lookAt(follow(target.centerX, halfViewWidth, World.WIDTH), follow(target.centerY, halfViewHeight, World.HEIGHT));

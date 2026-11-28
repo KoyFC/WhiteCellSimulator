@@ -1,29 +1,29 @@
-package nodes;
+package components;
 
 import fried.Log;
 import fried.audio.Sound;
 import fried.io.Assets;
-import fried.scene.Node;
+import fried.scene.Component;
 import fried.scene.SceneManager;
 import game.GameAudio;
 import game.GameState;
 
 // Runs one game: the music while it lasts, and the way out to the game over scene when the player dies.
 @:serializable
-class GameController extends Node {
+class GameController extends Component {
 	public var gameOverScene:String;
 	public var player:Player;
 
 	var isGameOver:Bool = false;
 
 	public function new(gameOverScene:String = "", player:Player = null) {
-		super("GameController");
+		super();
 		this.gameOverScene = gameOverScene;
 		this.player = player;
 	}
 
-	override function ready():Void {
-		var health = player == null ? null : player.findChild(Health);
+	override function start():Void {
+		var health = player == null ? null : player.gameObject.getComponentInChildren(Health);
 		if (health == null) {
 			throw 'A GameController needs a player with a Health child.';
 		}

@@ -1,15 +1,15 @@
-package nodes;
+package components;
 
 import fried.Application;
 import fried.input.Input;
 import fried.scene.Label;
-import fried.scene.Node;
+import fried.scene.Component;
 import game.GameMode;
 import game.GameState;
 
 // Keeps the Label it is a child of showing a value of the game. The format has {value} where it goes, and the source is score, highScore, lives, mode or confirmKey, the name of the key that confirms on this platform.
 @:serializable
-class TextBinding extends Node {
+class TextBinding extends Component {
 	public var format:String;
 	public var source:String;
 
@@ -17,15 +17,15 @@ class TextBinding extends Node {
 	var shown:String;
 
 	public function new(format:String = "{value}", source:String = "score") {
-		super("TextBinding");
+		super();
 		this.format = format;
 		this.source = source;
 	}
 
-	override function ready():Void {
-		label = Std.downcast(parent, Label);
+	override function start():Void {
+		label = gameObject.getComponentInParent(Label);
 		if (label == null) {
-			throw 'A TextBinding needs a Label as its parent on $name.';
+			throw 'A TextBinding needs a Label on its object or above it on ${gameObject.name}.';
 		}
 		refresh();
 	}
@@ -50,7 +50,7 @@ class TextBinding extends Node {
 				case "mode": GameMode.is3D ? "3D" : "2D";
 			case "confirmKey":
 				if (Input.isGamepadConnected) "Start" else if (Application.platformName == "cg50") "EXE" else "Space";
-			case other: throw 'The TextBinding on $name has the unknown source "$other".';
+			case other: throw 'The TextBinding on ${gameObject.name} has the unknown source "$other".';
 		}
 	}
 }

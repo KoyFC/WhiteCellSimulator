@@ -1,12 +1,12 @@
-package nodes;
+package components;
 
 import fried.graphics.Color;
 import fried.graphics.DrawQueue;
 import fried.graphics.Rect;
-import fried.scene.Node2D;
+import fried.scene.Renderer2D;
 
 @:serializable
-class Checkerboard extends Node2D {
+class Checkerboard extends Renderer2D {
 	public var width:Int;
 	public var height:Int;
 	public var tileSize:Int;
@@ -17,7 +17,6 @@ class Checkerboard extends Node2D {
 
 	public function new(width:Int = 0, height:Int = 0, tileSize:Int = 64, colorA:Color = null, colorB:Color = null) {
 		super();
-		name = "Checkerboard";
 		this.width = width;
 		this.height = height;
 		this.tileSize = tileSize;
@@ -36,6 +35,7 @@ class Checkerboard extends Node2D {
 		var lastX = tilesX - 1;
 		var lastY = tilesY - 1;
 
+		var scene = gameObject.scene;
 		var camera = scene.camera;
 		var viewWidth = scene.viewWidth;
 		var viewHeight = scene.viewHeight;

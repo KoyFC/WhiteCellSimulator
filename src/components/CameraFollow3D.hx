@@ -1,31 +1,34 @@
-package nodes;
+package components;
 
 import fried.physics.Collider;
 import fried.scene.Camera3D;
-import fried.scene.Node;
+import fried.scene.Component;
+import fried.scene.Transform3D;
 import game.GameState;
 import game.World3D;
 
 @:serializable
-class CameraFollow3D extends Node {
+class CameraFollow3D extends Component {
 	public var target:Collider;
 	public var height:Float;
 	public var distance:Float;
 
 	var camera:Camera3D;
+	var cameraPlace:Transform3D;
 
 	public function new(target:Collider = null, height:Float = 14.0, distance:Float = 9.0) {
-		super("CameraFollow3D");
+		super();
 		this.target = target;
 		this.height = height;
 		this.distance = distance;
 	}
 
-	override function ready():Void {
-		camera = Std.downcast(parent, Camera3D);
+	override function start():Void {
+		camera = gameObject.getComponentInParent(Camera3D);
 		if (camera == null || target == null) {
-			throw 'A CameraFollow3D needs a Camera3D as its parent and a target Collider on $name.';
+			throw 'A CameraFollow3D needs a Camera3D on its object or above it and a target Collider on ${gameObject.name}.';
 		}
+		cameraPlace = cast camera.transform;
 		follow();
 	}
 
@@ -33,7 +36,7 @@ class CameraFollow3D extends Node {
 		if (GameState.isPaused) {
 			return;
 		}
-		if (target.isDestroyed) {
+		if (target.gameObject.isDestroyed) {
 			return;
 		}
 		follow();
@@ -42,9 +45,9 @@ class CameraFollow3D extends Node {
 	function follow():Void {
 		var focusX = World3D.toX(target.centerX);
 		var focusZ = World3D.toZ(target.centerY);
-		camera.x = focusX;
-		camera.y = height;
-		camera.z = focusZ - distance;
+		cameraPlace.x = focusX;
+		cameraPlace.y = height;
+		cameraPlace.z = focusZ - distance;
 		camera.lookAt(focusX, 0, focusZ);
 	}
 }

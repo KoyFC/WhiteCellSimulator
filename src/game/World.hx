@@ -1,7 +1,7 @@
 package game;
 
 import fried.physics.Collider;
-import fried.scene.Node2D;
+import fried.scene.Transform2D;
 
 class World {
 	public static inline var WIDTH = 1920;
@@ -12,7 +12,7 @@ class World {
 	}
 
 	public static function keepInside(collider:Collider):Void {
-		var owner = Std.downcast(collider.parent, Node2D);
+		var owner = Std.downcast(collider.transform.parent, Transform2D);
 		if (owner == null) {
 			return;
 		}

@@ -1,4 +1,4 @@
-package nodes;
+package components;
 
 import fried.Application;
 import fried.Bootstrap;
@@ -13,7 +13,7 @@ import fried.input.GamepadButton;
 import fried.input.Input;
 import fried.input.Key;
 import fried.io.Assets;
-import fried.scene.Node;
+import fried.scene.Component;
 import game.GameAudio;
 import game.FpsLayer;
 import game.GameState;
@@ -22,16 +22,16 @@ import game.TouchPadLayer;
 
 // What this game needs beyond its scenes, kept as an autoload so it outlives them: the saved score, the music, and the 3DS's touch screen, which is a second window.
 @:serializable
-class GameShell extends Node {
+class GameShell extends Component {
 	var touchWindow:Window;
 	var touchRenderer:Renderer;
 	var fpsFont:Font;
 
 	public function new() {
-		super("GameShell");
+		super();
 	}
 
-	override function ready():Void {
+	override function start():Void {
 		GameState.loadHighScore();
 		GameAudio.music = new Music(Assets.game("sounds/music.wav"));
 		Sound.from(Assets.game("sounds/game_over.wav"));
@@ -59,7 +59,7 @@ class GameShell extends Node {
 		}
 	}
 
-	override function destroyed():Void {
+	override function onDestroy():Void {
 		GameState.saveHighScore();
 		GameAudio.music.destroy();
 		fpsFont.destroy();

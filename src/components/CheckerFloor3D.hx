@@ -1,15 +1,17 @@
-package nodes;
+package components;
 
 import fried.graphics.Color;
 import fried.graphics3d.Mesh;
-import fried.scene.MeshInstance;
-import fried.scene.Node3D;
+import fried.scene.Component;
+import fried.scene.GameObject;
+import fried.scene.MeshRenderer;
+import fried.scene.Transform3D;
 import game.GameMode;
 import game.World;
 import game.World3D;
 
 @:serializable
-class CheckerFloor3D extends Node3D {
+class CheckerFloor3D extends Component {
 	static inline var BLOCK_TILES = 6;
 
 	public var width:Int;
@@ -20,7 +22,6 @@ class CheckerFloor3D extends Node3D {
 
 	public function new(width:Int = 0, height:Int = 0, tileSize:Int = 64, colorA:Color = null, colorB:Color = null) {
 		super();
-		name = "CheckerFloor3D";
 		this.width = width;
 		this.height = height;
 		this.tileSize = tileSize;
@@ -28,7 +29,13 @@ class CheckerFloor3D extends Node3D {
 		this.colorB = colorB != null ? colorB : Color.rgb(255, 255, 255);
 	}
 
-	override function ready():Void {
+	var place:Transform3D;
+
+	override function awake():Void {
+		place = need(Transform3D);
+	}
+
+	override function start():Void {
 		if (GameMode.isLite) {
 			tileSize *= 2;
 		}
@@ -86,10 +93,11 @@ class CheckerFloor3D extends Node3D {
 				colors.push(color);
 			}
 		}
-		var block = new MeshInstance();
-		block.mesh = new Mesh(vertices, indices, colors);
-		block.x = centerX;
-		block.z = centerZ;
-		addChild(block);
+		var block = new GameObject("Block", new Transform3D());
+		block.addComponent(new MeshRenderer()).mesh = new Mesh(vertices, indices, colors);
+		var blockPlace:Transform3D = cast block.transform;
+		blockPlace.x = centerX;
+		blockPlace.z = centerZ;
+		block.transform.setParent(place);
 	}
 }

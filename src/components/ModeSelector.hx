@@ -1,4 +1,4 @@
-package nodes;
+package components;
 
 import fried.Application;
 import fried.audio.Sound;
@@ -6,24 +6,19 @@ import fried.input.GamepadButton;
 import fried.input.Input;
 import fried.input.Key;
 import fried.io.Assets;
-import fried.scene.CanvasItem;
-import fried.scene.Node;
+import fried.scene.Component;
 import game.GameMode;
 
 @:serializable
-class ModeSelector extends Node {
+class ModeSelector extends Component {
 	public function new() {
-		super("ModeSelector");
+		super();
 	}
 
-	override function ready():Void {
+	override function start():Void {
 		if (Application.platformName == "cg50") {
 			GameMode.is3D = false;
-			var item = Std.downcast(parent, CanvasItem);
-			if (item != null) {
-				item.visible = false;
-			}
-			active = false;
+			gameObject.active = false;
 		}
 	}
 

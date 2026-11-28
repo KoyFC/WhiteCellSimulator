@@ -1,13 +1,16 @@
-package nodes;
+package components;
 
 import fried.graphics.Texture;
 import game.GameState;
 import game.World;
 import fried.physics.Collider;
-import fried.scene.Node;
+import fried.scene.Component;
+import fried.scene.GameObject;
+import fried.scene.SpriteRenderer;
+import fried.scene.Transform2D;
 
 @:serializable
-class EnemySpawner extends Node {
+class EnemySpawner extends Component {
 	static inline var INITIAL_ENEMIES = 4;
 	static inline var MAX_ENEMIES = 20;
 	static inline var SAFE_RADIUS = 200;
@@ -27,13 +30,13 @@ class EnemySpawner extends Node {
 	var spawnTimer:Float = BASE_INTERVAL;
 
 	public function new(texture:Texture = null, target:Player = null) {
-		super("EnemySpawner");
+		super();
 		this.texture = texture;
 		this.target = target;
 	}
 
-	override function ready():Void {
-		targetCollider = target == null ? null : target.findChild(Collider);
+	override function start():Void {
+		targetCollider = target == null ? null : target.gameObject.getComponentInChildren(Collider);
 		if (targetCollider == null) {
 			throw 'An EnemySpawner needs a target Player with a Collider child.';
 		}
@@ -49,7 +52,7 @@ class EnemySpawner extends Node {
 		var index = enemies.length;
 		while (index-- > 0) {
 			var enemy = enemies[index];
-			if (enemy.isDestroyed) {
+			if (enemy.gameObject.isDestroyed) {
 				enemies.splice(index, 1);
 			}
 		}
@@ -73,11 +76,11 @@ class EnemySpawner extends Node {
 			y = Math.random() * (World.HEIGHT - height);
 		} while (distanceToTarget(x + width / 2, y + height / 2) <= SAFE_RADIUS);
 
-		var enemy = scene.add(new Enemy(texture, target));
-		enemy.x = x;
-		enemy.y = y;
-		enemy.priority = PRIORITY;
-		enemy.setScale(SCALE);
+		var enemy = Enemy.create(gameObject.scene, texture, target, PRIORITY);
+		var place:Transform2D = cast enemy.gameObject.transform;
+		place.x = x;
+		place.y = y;
+		place.setScale(SCALE);
 		enemies.push(enemy);
 	}
 

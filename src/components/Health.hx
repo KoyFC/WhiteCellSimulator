@@ -1,11 +1,11 @@
-package nodes;
+package components;
 
-import fried.scene.Node;
+import fried.scene.Component;
 import game.GameState;
 
 // Hit points and the short invincibility after a hit. A child of what can be hurt.
 @:serializable
-class Health extends Node {
+class Health extends Component {
 	public var maxHealth:Int;
 	public var invincibilityTime:Float;
 
@@ -19,13 +19,13 @@ class Health extends Node {
 	public var onDeath:Null<Void->Void>;
 
 	public function new(maxHealth:Int = 1, invincibilityTime:Float = 0) {
-		super("Health");
+		super();
 		this.maxHealth = maxHealth;
 		this.invincibilityTime = invincibilityTime;
 		current = maxHealth;
 	}
 
-	override function ready():Void {
+	override function start():Void {
 		current = maxHealth;
 	}
 

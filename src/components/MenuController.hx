@@ -1,4 +1,4 @@
-package nodes;
+package components;
 
 import fried.audio.Sound;
 import fried.input.GamepadButton;
@@ -6,19 +6,19 @@ import fried.input.Input;
 import fried.input.Key;
 import fried.input.MouseButton;
 import fried.io.Assets;
-import fried.scene.Node;
+import fried.scene.Component;
 import fried.scene.SceneManager;
 import game.GameMode;
 
 // Waits for the confirm input, after an optional delay that keeps a button held from the game from skipping the menu, and starts the game.
 @:serializable
-class MenuController extends Node {
+class MenuController extends Component {
 	public var inputDelay:Float;
 	public var nextScene:String;
 	public var nextScene3D:String;
 
 	public function new(inputDelay:Float = 0.0, nextScene:String = "", nextScene3D:String = "") {
-		super("MenuController");
+		super();
 		this.inputDelay = inputDelay;
 		this.nextScene = nextScene;
 		this.nextScene3D = nextScene3D;
@@ -33,7 +33,7 @@ class MenuController extends Node {
 			|| Input.isGamepadButtonDown(Input.gamepadAcceptButton) || Input.isButtonDown(MouseButton.Left) || Input.isTouchDown()) {
 			Sound.from(Assets.game("sounds/confirm.wav")).play();
 			SceneManager.load(GameMode.is3D && nextScene3D != "" ? nextScene3D : nextScene);
-			active = false;
+			enabled = false;
 		}
 	}
 }
