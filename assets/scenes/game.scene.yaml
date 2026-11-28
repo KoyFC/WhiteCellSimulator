@@ -51,7 +51,7 @@ objects:
           - id: player-health
             name: Health
             components:
-              - {type: Health, invincibilityTime: 1, maxHealth: 3}
+              - {type: Health, invincibilityTime: 1.5, maxHealth: 3}
           - id: player-blink
             name: Blink
             components:

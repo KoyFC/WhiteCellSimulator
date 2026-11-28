@@ -23,7 +23,7 @@ objects:
         name: Light
         transform: {type: Transform3D, rotationX: 50, rotationY: -30}
         components:
-          - {type: Light, ambient: 0}
+          - {type: Light, ambient: 0.5}
       - id: scenery
         name: Scenery
         transform: {type: Transform3D}
@@ -67,7 +67,7 @@ objects:
           - id: player-health
             name: Health
             components:
-              - {type: Health, invincibilityTime: 1, maxHealth: 3}
+              - {type: Health, invincibilityTime: 1.5, maxHealth: 3}
           - id: player-blink
             name: Blink
             components:

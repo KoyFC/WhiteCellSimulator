@@ -19,14 +19,14 @@ objects:
         name: Title
         transform:
           type: RectTransform
-          anchorMaxX: 0
-          anchorMaxY: 0
-          anchorMinX: 0
-          anchorMinY: 0
+          anchorMaxX: 0.5
+          anchorMaxY: 0.5
+          anchorMinX: 0.5
+          anchorMinY: 0.5
           offsetX: 0
           offsetY: -80.0
-          pivotX: 0
-          pivotY: 0
+          pivotX: 0.5
+          pivotY: 0.5
         components:
           - type: Label
             color: {r: 255, g: 255, b: 255, a: 255}
@@ -34,21 +34,21 @@ objects:
             text: Blood Borne Defense
           - type: HudLabel
             backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-            maxViewFraction: 0
+            maxViewFraction: 0.92
             paddingX: 20
             paddingY: 10
       - id: hiscore
         name: Hi-Score
         transform:
           type: RectTransform
-          anchorMaxX: 0
-          anchorMaxY: 0
-          anchorMinX: 0
-          anchorMinY: 0
+          anchorMaxX: 0.5
+          anchorMaxY: 0.5
+          anchorMinX: 0.5
+          anchorMinY: 0.5
           offsetX: 0
           offsetY: -12
-          pivotX: 0
-          pivotY: 0
+          pivotX: 0.5
+          pivotY: 0.5
         components:
           - type: Label
             color: {r: 255, g: 255, b: 0, a: 255}
@@ -56,7 +56,7 @@ objects:
             text: "Hi-Score: 0"
           - type: HudLabel
             backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-            maxViewFraction: 0
+            maxViewFraction: 0.92
             paddingX: 20
             paddingY: 10
         children:
@@ -69,14 +69,14 @@ objects:
         name: Mode
         transform:
           type: RectTransform
-          anchorMaxX: 0
-          anchorMaxY: 0
-          anchorMinX: 0
-          anchorMinY: 0
+          anchorMaxX: 0.5
+          anchorMaxY: 0.5
+          anchorMinX: 0.5
+          anchorMinY: 0.5
           offsetX: 0
           offsetY: 56
-          pivotX: 0
-          pivotY: 0
+          pivotX: 0.5
+          pivotY: 0.5
         components:
           - type: Label
             color: {r: 255, g: 255, b: 255, a: 255}
@@ -84,7 +84,7 @@ objects:
             text: < 2D >
           - type: HudLabel
             backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-            maxViewFraction: 0
+            maxViewFraction: 0.92
             paddingX: 20
             paddingY: 10
         children:
@@ -98,14 +98,14 @@ objects:
         name: Prompt
         transform:
           type: RectTransform
-          anchorMaxX: 0
-          anchorMaxY: 0
-          anchorMinX: 0
-          anchorMinY: 0
+          anchorMaxX: 0.5
+          anchorMaxY: 0.5
+          anchorMinX: 0.5
+          anchorMinY: 0.5
           offsetX: 0
           offsetY: 124
-          pivotX: 0
-          pivotY: 0
+          pivotX: 0.5
+          pivotY: 0.5
         components:
           - type: Label
             color: {r: 255, g: 255, b: 0, a: 255}
@@ -113,7 +113,7 @@ objects:
             text: Press Space to Play
           - type: HudLabel
             backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-            maxViewFraction: 0
+            maxViewFraction: 0.92
             paddingX: 20
             paddingY: 10
         children:

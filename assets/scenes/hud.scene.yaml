@@ -41,7 +41,7 @@ objects:
             text: "Hi-Score: 0"
           - type: HudLabel
             backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-            maxViewFraction: 0
+            maxViewFraction: 0.92
             paddingX: 10
             paddingY: 5
         children:
@@ -70,7 +70,7 @@ objects:
             text: "Score: 0"
           - type: HudLabel
             backgroundColor: {r: 0, g: 0, b: 0, a: 255}
-            maxViewFraction: 0
+            maxViewFraction: 0.92
             paddingX: 10
             paddingY: 5
         children:
