@@ -1,23 +1,15 @@
-{
-	"autoload": [
-		"GameShell",
-		"PauseMenu"
-	],
-	"display": {
-		"filter": "nearest",
-		"height": 540,
-		"mode": "height",
-		"width": 960
-	},
-	"name": "WhiteCellSimulator",
-	"organization": "KoyFC",
-	"startScene": "start",
-	"version": "01.00",
-	"vita": {
-		"titleId": "WHIT00001"
-	},
-	"vsync": false,
-	"window": {
-		"title": "Blood Borne Defense"
-	}
-}
+autoload: [GameShell, PauseMenu]
+display:
+  filter: nearest
+  height: 540
+  mode: height
+  width: 960
+name: WhiteCellSimulator
+organization: KoyFC
+startScene: start
+version: "01.00"
+vita:
+  titleId: WHIT00001
+vsync: false
+window:
+  title: Blood Borne Defense

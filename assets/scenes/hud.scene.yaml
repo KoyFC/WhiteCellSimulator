@@ -1,0 +1,71 @@
+version: 2
+name: HUD
+nodes:
+  - type: CanvasLayer
+    id: hud
+    name: HUD
+    layer: 1
+    children:
+      - type: HudLabel
+        id: lives
+        name: Lives
+        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+        color: {r: 255, g: 0, b: 0, a: 255}
+        font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
+        offsetX: 20
+        offsetY: 15
+        paddingX: 10
+        paddingY: 5
+        text: "Lives: 3"
+        children:
+          - type: TextBinding
+            id: lives-binding
+            format: "Lives: {value}"
+            source: lives
+      - type: HudLabel
+        id: highscore
+        name: High Score
+        anchorMaxX: 1
+        anchorMaxY: 0
+        anchorMinX: 1
+        anchorMinY: 0
+        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+        color: {r: 255, g: 255, b: 0, a: 255}
+        font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
+        maxViewFraction: 0.0
+        offsetX: -20
+        offsetY: 15
+        paddingX: 10
+        paddingY: 5
+        pivotX: 1
+        pivotY: 0
+        text: "Hi-Score: 0"
+        children:
+          - type: TextBinding
+            id: highscore-binding
+            format: "Hi-Score: {value}"
+            source: highScore
+      - type: HudLabel
+        id: score
+        name: Score
+        anchorMaxX: 1
+        anchorMaxY: 0
+        anchorMinX: 1
+        anchorMinY: 0
+        backgroundColor: {r: 0, g: 0, b: 0, a: 255}
+        below: highscore
+        color: {r: 255, g: 255, b: 255, a: 255}
+        font: {root: game, path: UiFont.ttf, size: 32, minScreenSize: 14}
+        maxViewFraction: 0.0
+        offsetX: -20
+        offsetY: 15
+        paddingX: 10
+        paddingY: 5
+        pivotX: 1
+        pivotY: 0
+        text: "Score: 0"
+        children:
+          - type: TextBinding
+            id: score-binding
+            format: "Score: {value}"
+            source: score
